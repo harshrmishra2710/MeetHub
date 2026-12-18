@@ -1,12 +1,13 @@
 import React from 'react'
 import {Toaster} from 'react-hot-toast'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import Login from './pages/Login'
 import Protect from './Components/Protect'
 import ProtectLayout from './Components/ProtectLayout'
 import Dashboard from './pages/Dashboard'
 import Pricing from './pages/Pricing'
 import Session from './pages/Session'
+import MeetingRoom from './pages/MeetingRoom'
 const App = () => {
   return (
     <>
@@ -20,9 +21,10 @@ const App = () => {
     <Route path='/dashboard' element = {<Dashboard/>} />
     <Route path ='/session' element = {<Session/>}/>
     <Route path='/pricing' element = {<Pricing/>} />
--    </Route>
-
+-   </Route>
+    <Route path='/meeting/:meetingId' element = {<MeetingRoom/>} />
     </Route>
+    <Route path = '*' element={<Navigate to ='/dashboard' replace/>}/>
     </Routes>
     
     </>

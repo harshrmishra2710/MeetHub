@@ -1,10 +1,14 @@
 import React from 'react'
 import { Outlet } from 'react-router-dom'
+import Navbar from './Navbar'
+import Footer from './Footer'
 
 const ProtectLayout = () => {
   return (
-  <div className="h-screen overflow-y-scroll bg-slate-50 text-slate-900 flex flex-col font-sans bg-[url('/layout_bg.png')] bg-cover bg-center bg-no-repeat">
+  <div className="flex h-screen flex-col overflow-y-auto bg-linear-to-b from-primary-50 via-canvas to-primary-200 bg-fixed font-sans text-ink">
+      <Navbar/>
      <Outlet/>
+     <Footer/>
     </div>
   )
 }
