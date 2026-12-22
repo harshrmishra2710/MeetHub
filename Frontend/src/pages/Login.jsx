@@ -12,7 +12,7 @@ const Login = ({ mode = "login" }) => {
         return <p>Loading...</p>;
     }
 
-    if (isSignedIn) {
+    if (isLoaded && isSignedIn) {
         return <Navigate to="/dashboard" replace />;
     }
 
